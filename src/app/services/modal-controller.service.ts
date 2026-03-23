@@ -3,6 +3,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { TaskFormModalComponent } from '../components/task-form-modal/task-form-modal.component';
 import { TaskCommentsModalComponent } from '../components/task-comments-modal/task-comments-modal.component';
 import { ITaskFormControls } from '../interfaces/task-form-data';
+import { ITask } from '../interfaces/task.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -35,9 +36,11 @@ export class ModalControllerService {
       },
     });
   }
-  TaskComment() {
+  TaskComment(task: ITask) {
     return this._dialog.open(TaskCommentsModalComponent, {
       ...this.modalSize,
+      disableClose: true,
+      data: task,
     });
   }
 }

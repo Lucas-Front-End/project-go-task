@@ -1,15 +1,25 @@
-<div class="p-3 bg-[#FAFAFA] cursor-grab flex flex-col gap-3 relative">
-  <h3 class="font-bold">Titulo</h3>
-  <p class="font-light">Descrição</p>
+<div
+  class="p-3 pr-8 bg-[#FAFAFA] cursor-grab flex flex-col gap-3 relative overflow-hidden"
+>
+  <h3 class="font-bold truncate" [title]="task.name">{{ task.name }}</h3>
+  <p class="font-light truncate" [title]="task.description">
+    {{ task.description }}
+  </p>
   <div class="flex justify-between items-center gap-4">
-    <button class="flex items-center gap-2" (click)="openTaskCommentModal()">
+    <button
+      class="flex items-center gap-2 cursor-pointer"
+      (click)="openTaskCommentModal()"
+    >
       <img
         src="/images/icon-comments.svg"
         alt="Comentários"
         width="24"
         height="24"
       />
-      <p class="font-semibold text-xs text-[#2A89EF]">2 comentários</p>
+      <p class="font-semibold text-xs text-[#2A89EF]">
+        {{ task.comments.length }}
+        {{ task.comments.length > 1 ? "comentário" : "comentários" }}
+      </p>
     </button>
     <button
       class="font-semibold text-xs text-[#2A89EF] cursor-pointer"
@@ -18,7 +28,7 @@
       Editar
     </button>
   </div>
-  <button class="absolute top-2 right-2 cursor-pointer">
+  <button class="absolute top-2 right-2 cursor-pointer" (click)="deleteTask()">
     <img src="/images/icon-delete.svg" alt="Delete" width="24" height="24" />
   </button>
 </div>

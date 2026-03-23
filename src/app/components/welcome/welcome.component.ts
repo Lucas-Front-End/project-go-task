@@ -16,7 +16,6 @@ export class WelcomeComponent {
     const dialogRef = this._modalCOntrollerService.NewTask();
 
     dialogRef.closed.subscribe((taskForm) => {
-      console.log('result', taskForm);
       if (taskForm) {
         this._TaskService.addTask(taskForm);
       }
