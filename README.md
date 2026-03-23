@@ -1,59 +1,72 @@
-# ProjectGoTask
+# Go Task
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.9.
+Aplicacao web de gerenciamento de tarefas criada com Angular. O projeto organiza cards em um quadro Kanban com tres colunas: `A fazer`, `Fazendo` e `Concluido`.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- criar tarefas com nome e descricao
+- editar nome e descricao de tarefas existentes
+- mover cards entre colunas com drag and drop
+- adicionar e remover comentarios em cada tarefa
+- excluir tarefas
+- persistir os dados no `localStorage`
 
-```bash
-ng serve
-```
+## Tecnologias
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 19
+- Angular CDK
+- RxJS
+- Tailwind CSS 4
+- TypeScript
 
-## Code scaffolding
+## Como executar
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Instale as dependencias:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Inicie o servidor de desenvolvimento:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Abra `http://localhost:4200/` no navegador.
 
-For end-to-end (e2e) testing, run:
+## Scripts
+
+- `npm start`: inicia a aplicacao em modo de desenvolvimento
+- `npm run build`: gera o build de producao em `dist/project-go-task`
+- `npm test`: executa os testes com Karma
+
+## Estrutura das tarefas
+
+Cada tarefa possui:
+
+- `id`
+- `name`
+- `description`
+- `comments`
+- `status`
+
+Os status disponiveis sao:
+
+- `to-do`
+- `doing`
+- `done`
+
+## Persistencia
+
+As tarefas sao armazenadas localmente no navegador, separadas por status. Isso permite manter o quadro salvo mesmo apos recarregar a pagina.
+
+## Build
+
+Ultima verificacao executada:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+O build concluiu com sucesso.
