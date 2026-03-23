@@ -1,5 +1,12 @@
 <div class="flex gap-2 overflow-auto scrollbar-hidden">
-  <div class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6">
+  <div
+    class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #todoListCdkDropList="cdkDropList"
+    [cdkDropListData]="todoTasks"
+    [cdkDropListConnectedTo]="[doingListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+  >
     <div class="py-2 border-b border-[#D1D5DB] flex items-center gap-1">
       <h1 class="font-bold">A fazer</h1>
       <span
@@ -8,10 +15,19 @@
       >
     </div>
     <div class="flex flex-col gap-4">
-      <app-task-card />
+      @for (todoTasks of todoTasks; track todoTasks.id) {
+        <app-task-card cdkDrag />
+      }
     </div>
   </div>
-  <div class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6">
+  <div
+    class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #doingListCdkDropList="cdkDropList"
+    [cdkDropListData]="doingTasks"
+    [cdkDropListConnectedTo]="[todoListCdkDropList, doneListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+  >
     <div class="py-2 border-b border-[#D1D5DB] flex items-center gap-1">
       <h1 class="font-bold">Fazendo</h1>
       <span
@@ -20,12 +36,19 @@
       >
     </div>
     <div class="flex flex-col gap-4">
-      <app-task-card />
-      <app-task-card />
-      <app-task-card />
+      @for (doingTasks of doingTasks; track doingTasks.id) {
+        <app-task-card cdkDrag />
+      }
     </div>
   </div>
-  <div class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6">
+  <div
+    class="flex-1 px-3 py-3 min-w-60 flex flex-col gap-6"
+    cdkDropList
+    #doneListCdkDropList="cdkDropList"
+    [cdkDropListData]="doneTasks"
+    [cdkDropListConnectedTo]="[todoListCdkDropList, doingListCdkDropList]"
+    (cdkDropListDropped)="drop($event)"
+  >
     <div class="py-2 border-b border-[#D1D5DB] flex items-center gap-1">
       <h1 class="font-bold">Concluído</h1>
       <span
@@ -34,8 +57,9 @@
       >
     </div>
     <div class="flex flex-col gap-4">
-      <app-task-card />
-      <app-task-card />
+      @for (doneTasks of doneTasks; track doneTasks.id) {
+        <app-task-card cdkDrag />
+      }
     </div>
   </div>
 </div>
