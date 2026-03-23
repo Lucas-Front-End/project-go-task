@@ -1,0 +1,61 @@
+<form
+  [formGroup]="taskForm"
+  (ngSubmit)="OnFormSubmit()"
+  class="rounded-xl overflow-hidden bg-white relative w-full max-w-[95%] m-auto"
+>
+  <button class="absolute top-2 right-2 cursor-pointer" (click)="closeModal()">
+    <img src="/images/icon-close.svg" alt="Close" />
+  </button>
+  <div class="flex items-center gap-2 p-3 border-b border-[#D1D5DB]">
+    <img src="images/icon-new-task.svg" alt="Logo" width="24" height="24" />
+    <h4 class="font-bold">
+      {{ _data.mode === "create" ? "Criar tarefa" : "Editar tarefa" }}
+    </h4>
+  </div>
+  <div class="flex flex-col gap-4 p-4 border-b border-[#D1D5DB]">
+    <label class="flex flex-col w-full gap-2 font-semibold text-sm">
+      Nome
+      <input
+        class="border-[#D1D5DB] border p-3 rounded-sm"
+        type="text"
+        name="name"
+        placeholder="Descreva o que deverá ser feito"
+        formControlName="name"
+      />
+      @if (taskForm.get("name")?.touched && taskForm.get("name")?.invalid) {
+        <p class="text-red-400">Campo obrigatório (Mínimo 10 caracteres)</p>
+      }
+    </label>
+    <label class="flex flex-col w-full gap-2 font-semibold text-sm">
+      Descrição
+      <textarea
+        class="border-[#D1D5DB] border h-20 rounded-sm"
+        name="name"
+        formControlName="description"
+      ></textarea>
+      @if (
+        taskForm.get("description")?.touched &&
+        taskForm.get("description")?.invalid
+      ) {
+        <p class="text-red-400">Campo obrigatório (Mínimo 10 caracteres)</p>
+      }
+    </label>
+  </div>
+  <div class="flex gap-2 justify-end p-4">
+    <button
+      class="py-3 px-4 bg-[#FAFAFA] rounded-xl text-sm font-semibold cursor-pointer"
+      type="button"
+      (click)="closeModal()"
+    >
+      Cancelar</button
+    ><button
+      class="{{`py-3 px-4  rounded-xl text-sm font-semibold cursor-pointer shadow-md   ${
+      taskForm.invalid ? 'bg-[#d4d4d4] text-gray-700' :'text-white bg-[#2A89EF] shadow-blue-500/50'
+    }`}}"
+      type="submit"
+      [disabled]="taskForm.invalid"
+    >
+      {{ _data.mode === "create" ? "Criar tarefa" : "Salvar alterações" }}
+    </button>
+  </div>
+</form>

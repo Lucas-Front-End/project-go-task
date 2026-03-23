@@ -1,0 +1,26 @@
+<div
+  class="w-full flex flex-col bg-[#ECF4FE] rounded-2xl p-8 justify-between gap-7 sm:flex-row-reverse sm:justify-between"
+>
+  <img src="images/icon-hand-coding.svg" alt="Coding" width="118" />
+
+  <div class="flex flex-col gap-4">
+    <div>
+      <h1 class="font-bold text-2xl">Bem-vindo de volta,<br />Jennie</h1>
+      <p class="font-normal text-[#374151]">
+        Não se esqueça de atualizar suas tarefas
+      </p>
+    </div>
+    <button
+      class="flex items-center gap-2 bg-[#2A89EF] rounded-xl p-3 shadow-md shadow-blue-500 text-white text-sm font-semibold text-center cursor-pointer w-fit"
+      (click)="openNewTaskModal()"
+    >
+      <img
+        src="images/icon-plus-circle.svg"
+        alt="Add Task"
+        width="36"
+        height="36"
+      />
+      Criar uma tarefa
+    </button>
+  </div>
+</div>
